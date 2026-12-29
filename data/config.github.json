@@ -1,7 +1,7 @@
 {
   "ai": {
     "provider": "deepseek",
-    "model": "deepseek-v4-flash",
+    "model": "deepseek-flash",
     "base_url": "https://api.deepseek.com",
     "api_key_env": "DEEPSEEK_API_KEY",
     "temperature": 0.3,
@@ -26,11 +26,18 @@
         "threshold": 4.0,
         "topic_dedup": false
       },
+      "ai-creator": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
       "finance-news": {
         "threshold": 7.0,
         "topic_dedup": true
       }
     }
+  },
+  "display": {
+    "icon_style": "emoji"
   },
   "sources": {
     "github": [
@@ -38,6 +45,7 @@
         "type": "user_events",
         "username": "karpathy",
         "enabled": true,
+        "category": "ai-research",
         "profile": "tech-news"
       },
       {
@@ -45,6 +53,7 @@
         "owner": "vllm-project",
         "repo": "vllm",
         "enabled": true,
+        "category": "ai-infra",
         "profile": "tech-news"
       },
       {
@@ -52,6 +61,7 @@
         "owner": "sgl-project",
         "repo": "sglang",
         "enabled": true,
+        "category": "ai-infra",
         "profile": "tech-news"
       },
       {
@@ -59,20 +69,28 @@
         "owner": "triton-lang",
         "repo": "triton",
         "enabled": true,
+        "category": "ai-infra",
         "profile": "tech-news"
       },
       {
         "type": "trending",
         "enabled": true,
         "category": "github-trending",
-        "profile": "tech-news"
+        "profile": [
+          "tech-news",
+          "ai-creator"
+        ]
       }
     ],
     "hackernews": {
       "enabled": true,
       "fetch_top_stories": 30,
       "min_score": 150,
-      "profile": "tech-news"
+      "category": "hackernews",
+      "profile": [
+        "tech-news",
+        "ai-creator"
+      ]
     },
     "rss": [
       {
@@ -80,7 +98,10 @@
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
         "category": "ai-tools",
-        "profile": "tech-news"
+        "profile": [
+          "tech-news",
+          "ai-creator"
+        ]
       },
       {
         "name": "vLLM Blog",
@@ -99,26 +120,42 @@
         "content_extractor": "trafilatura"
       },
       {
+        "name": "SemiAnalysis",
+        "url": "https://newsletter.semianalysis.com/feed",
+        "enabled": true,
+        "category": "semiconductors",
+        "profile": [
+          "tech-news",
+          "finance-news"
+        ]
+      },
+      {
+        "name": "量子位",
+        "url": "https://wechat2rss.xlab.app/feed/7131b577c61365cb47e81000738c10d872685908.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": [
+          "ai-creator",
+          "tech-news"
+        ]
+      },
+      {
+        "name": "新智元",
+        "url": "https://wechat2rss.xlab.app/feed/ede30346413ea70dbef5d485ea5cbb95cca446e7.xml",
+        "enabled": true,
+        "category": "ai-news",
+        "profile": [
+          "ai-creator",
+          "tech-news"
+        ]
+      },
+      {
         "name": "CNBC Finance",
         "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
         "enabled": true,
         "category": "finance",
         "profile": "finance-news",
         "content_extractor": "trafilatura"
-      },
-      {
-        "name": "Semianalysis",
-        "url": "https://newsletter.semianalysis.com/feed",
-        "enabled": true,
-        "category": "semiconductors",
-        "profile": "tech-news"
-      },
-      {
-        "name": "LWN.net",
-        "url": "https://lwn.net/headlines/full_text?key=${LWN_KEY}",
-        "enabled": true,
-        "category": "linux-kernel",
-        "profile": "tech-news"
       }
     ],
     "reddit": {
@@ -131,7 +168,11 @@
           "time_filter": "day",
           "fetch_limit": 10,
           "min_score": 60,
-          "profile": "tech-news"
+          "category": "ai-research",
+          "profile": [
+            "tech-news",
+            "ai-creator"
+          ]
         },
         {
           "subreddit": "LocalLLaMA",
@@ -140,7 +181,11 @@
           "time_filter": "day",
           "fetch_limit": 10,
           "min_score": 60,
-          "profile": "tech-news"
+          "category": "ai-tools",
+          "profile": [
+            "tech-news",
+            "ai-creator"
+          ]
         }
       ],
       "users": [],
@@ -153,60 +198,68 @@
           "channel": "zaihuapd",
           "enabled": true,
           "fetch_limit": 20,
-          "profile": ["tech-news", "finance-news"]
+          "category": "tech-digest",
+          "profile": [
+            "tech-news",
+            "finance-news"
+          ]
         }
       ]
+    },
+    "google_news": {
+      "enabled": true,
+      "query": "AI tech earnings stock market",
+      "language": "en",
+      "country": "US",
+      "ceid": null,
+      "max_results": 30,
+      "category": "finance",
+      "profile": "finance-news"
     }
   },
   "collection": {
     "time_window_hours": 24
   },
   "digest": {
-    "max_items": null,
+    "max_items": 20,
     "profile_order": [
       "tech-news",
+      "ai-creator",
       "tech-blog",
       "finance-news"
     ],
-    "category_groups": {},
-    "default_group": "other",
-    "default_group_limit": null
-  },
-  "webhook": {
-    "enabled": true,
-    "url_env": "HORIZON_WEBHOOK_URL",
-    "delivery": "summary_and_items",
-    "overview_position": "last",
-    "platform": "feishu",
-    "layout": "collapsible",
-    "fallback_layout": "markdown",
-    "languages": [
-      "zh"
-    ],
-    "request_body": {
-      "msg_type": "interactive",
-      "card": {
-        "schema": "2.0",
-        "config": {
-          "wide_screen_mode": true
-        },
-        "header": {
-          "title": {
-            "tag": "plain_text",
-            "content": "#{message_title}"
-          },
-          "template": "blue"
-        },
-        "body": {
-          "elements": [
-            {
-              "tag": "markdown",
-              "content": "#{summary}"
-            }
-          ]
-        }
+    "category_groups": {
+      "ai": {
+        "name": "AI & Models",
+        "limit": 7,
+        "categories": [
+          "ai-news",
+          "ai-tools",
+          "ai-research",
+          "ai-infra"
+        ]
+      },
+      "blog": {
+        "name": "Engineering Blogs",
+        "limit": 5,
+        "categories": [
+          "llm-inference",
+          "software-engineering"
+        ]
+      },
+      "finance": {
+        "name": "Finance & Semiconductors",
+        "limit": 6,
+        "categories": [
+          "finance",
+          "semiconductors"
+        ]
       }
     },
-    "headers": ""
+    "default_group": "other",
+    "default_group_limit": 5
+  },
+  "webhook": {
+    "enabled": false
   }
 }
